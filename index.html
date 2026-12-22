@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erika Pinel Ortega — Data &amp; AI Analyst (in Training)</title>
+<meta name="description" content="Online CV of Erika Pinel Ortega: environmental laboratory experience, data analytics and AI training, and selected data projects.">
+<script>
+/* Apply the saved or system theme before the first paint. Storage may fail on file://. */
+(function () {
+  var choice = null;
+  try { choice = localStorage.getItem('cv-theme'); } catch (e) {}
+  if (choice !== 'light' && choice !== 'dark') {
+    choice = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', choice);
+})();
+</script>
+<style>
+/* 1. Palette and theme tokens */
+:root{
+  --ink:#121A1B;
+  --ivy:#386B45;
+  --emerald:#39766A;
+  --sage:#88AA96;
+  --parchment:#E9DFCE;
+  --bg:var(--parchment);
+  --text:var(--ink);
+  --muted:rgba(18,26,27,.72);
+  --line:rgba(18,26,27,.18);
+  --surface:rgba(136,170,150,.20);
+  --accent:var(--ivy);
+  --accent-2:var(--emerald);
+  --accent-fill:var(--ivy);
+  --on-accent:var(--parchment);
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+/* Dark theme: parchment text on petroleum black, sage for readable accents. */
+[data-theme="dark"]{
+  --bg:var(--ink);
+  --text:var(--parchment);
+  --muted:rgba(233,223,206,.74);
+  --line:rgba(233,223,206,.20);
+  --surface:rgba(57,118,106,.18);
+  --accent:var(--sage);
+  --accent-2:var(--sage);
+  --accent-fill:var(--sage);
+  --on-accent:var(--ink);
+}
+
+/* 2. Reset and base */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:400 1rem/1.7 var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration-color:var(--line);text-underline-offset:.18em}
+a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+p{margin:0 0 .85rem}
+ul{margin:0;padding:0;list-style:none}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:10;background:var(--accent-fill);color:var(--on-accent);padding:.6rem .9rem;text-decoration:none}
+.skip-link:focus{left:0}
+.justified,.note,.brief{text-align:justify;hyphens:manual;-webkit-hyphens:manual;word-spacing:normal}
+
+/* 3. Two-column layout: sticky sidebar, one natural page scroll */
+.layout{
+  display:grid;
+  grid-template-columns:minmax(300px,340px) minmax(0,1fr);
+  gap:clamp(1.5rem,3vw,3.5rem);
+  max-width:1640px;
+  margin:0 auto;
+  padding:0 clamp(1rem,2.5vw,2.5rem);
+}
+.sidebar{
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100dvh;
+  padding:clamp(1.75rem,4vh,3rem) clamp(1.25rem,2.2vw,2.25rem) clamp(1.75rem,4vh,3rem) 0;
+  display:flex;
+  flex-direction:column;
+  border-right:1px solid var(--line);
+}
+
+/* 4. Sidebar identity, theme switch and single-numbered navigation */
+.brand{font:400 clamp(2.1rem,3vw,3rem)/1 var(--serif);letter-spacing:-.03em;margin:0}
+.brand::after{content:"";display:block;width:2.6rem;height:2px;background:var(--accent-2);margin-top:1rem}
+.headline{font:600 .95rem/1.45 var(--sans);color:var(--accent);margin:1rem 0 0;max-width:32ch}
+.intro{font-size:.82rem;color:var(--muted);margin:.9rem 0 0;max-width:36ch}
+.theme-toggle{display:flex;gap:.4rem;margin-top:1.2rem}
+.theme-toggle button{
+  font:600 .64rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  padding:.6rem .7rem;border:1px solid var(--line);background:transparent;
+  color:var(--muted);cursor:pointer;text-align:left;
+}
+.theme-toggle button[aria-pressed="true"]{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
+.print-button{
+  font:600 .64rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  padding:.6rem .7rem;border:1px solid var(--line);background:transparent;
+  color:var(--muted);cursor:pointer;text-align:left;
+}
+.print-button:hover{color:var(--accent);border-color:var(--accent)}
+.nav{margin-top:1.3rem}
+.nav li+li{margin-top:.12rem}
+.nav a{display:block;padding:.36rem 0;font-size:.88rem;text-decoration:none}
+.nav-num{font:600 .7rem/1 var(--sans);color:var(--accent-2)}
+.nav-sep{white-space:pre;color:var(--accent-2)}
+.nav a.is-active{color:var(--accent);font-weight:700}
+.nav a.is-active .nav-num,.nav a.is-active .nav-sep{color:var(--accent)}
+.eyebrow{
+  font:600 .66rem/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 .7rem;text-align:left;
+}
+.eyebrow .index{color:var(--accent-2);margin-right:.5rem}
+
+/* 5. Main content and section rhythm */
+main{min-width:0;padding:clamp(1.75rem,4vh,3rem) 0 5rem}
+.section{border-top:1px solid var(--line);padding-top:clamp(2.25rem,5vh,3.5rem)}
+.section+.section{margin-top:clamp(2rem,4vh,3rem)}
+.section h2{
+  font:400 clamp(2.2rem,3.6vw,3.2rem)/1.05 var(--serif);
+  letter-spacing:-.03em;margin:0 0 .5rem;text-align:left;
+}
+.section h2::after{content:"";display:block;width:3.5rem;height:2px;background:var(--accent-2);margin-top:.9rem}
+.lead{font-size:1.02rem;line-height:1.75;margin-top:1.4rem}
+h3{font:400 1.2rem/1.25 var(--serif);margin:0;text-align:left}
+.note{font-size:.8rem;color:var(--muted);margin:.4rem 0 0}
+
+/* 6. Experience */
+.entry+.entry{margin-top:1.5rem;padding-top:1.35rem;border-top:1px solid var(--line)}
+.entry-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .8rem}
+.company{font:400 1.35rem/1.2 var(--serif);font-weight:700}
+.role{font:600 .88rem/1.3 var(--sans);color:var(--accent)}
+.date{font-size:.76rem;color:var(--muted);margin-left:auto;white-space:nowrap}
+.bullets{margin-top:.55rem}
+.bullets li{display:flex;align-items:flex-start;gap:.6rem;margin-bottom:.3rem;font-size:.9rem}
+.bullets li::before{content:"";flex:0 0 .4rem;height:1px;margin-top:.62em;background:var(--accent-2)}
+.brief{font-size:.88rem;color:var(--muted);margin:.3rem 0 0}
+
+/* 7. Education: one section, four blocks */
+.education-block+.education-block{margin-top:2.2rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.block-title{
+  font:600 .72rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 .8rem;text-align:left;
+}
+.edu-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;padding:.32rem 0}
+.edu-row+.edu-row{border-top:1px solid var(--line);margin-top:.15rem;padding-top:.6rem}
+.edu-row strong{font-weight:700}
+.edu-row .meta{font-size:.82rem;color:var(--muted)}
+.badge{
+  display:inline-block;font:600 .62rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  padding:.4rem .6rem;margin:0 0 .9rem;background:var(--accent-fill);color:var(--on-accent);
+}
+.training-name{font:700 1.35rem/1.2 var(--serif);margin:0 0 .35rem}
+.training-institution{font-size:.88rem;color:var(--muted);margin:0}
+.training-areas{margin:1.1rem 0 0}
+.course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.course-institution{font:700 .9rem/1.3 var(--sans);margin:0 0 .4rem}
+.course-list li{display:grid;grid-template-columns:.38rem minmax(0,1fr);column-gap:.47rem;align-items:start;margin-bottom:.22rem;font-size:.86rem;color:var(--muted)}
+.course-list li::before{content:"";width:.38rem;height:1px;margin-top:.62em;background:var(--accent-2)}
+
+/* 8. Technologies and tools: compact, deduplicated tag groups */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem 1.4rem}
+.tool-group h3{font:700 .9rem/1.2 var(--sans);color:var(--text);margin:0 0 .6rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:flex-start;text-align:left}
+.tag{
+  display:inline-block;max-width:100%;overflow-wrap:anywhere;
+  font-size:.76rem;line-height:1.3;padding:.3rem .55rem;
+  border:1px solid var(--line);background:var(--surface);text-align:left;
+}
+.interest-tags{margin-top:1.1rem}
+
+/* 9. Project cards: three equal cards in one desktop row */
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;max-width:1200px;margin:1.5rem auto 0}
+.project{
+  border:1px solid var(--line);border-top:2px solid var(--accent-2);
+  background:var(--surface);padding:1.15rem;display:flex;flex-direction:column;
+}
+.project h3{font-size:1.2rem;line-height:1.25;overflow-wrap:anywhere}
+.project-desc{font-size:.86rem;margin:.6rem 0 1rem}
+.project .tags{margin-top:auto;margin-bottom:.9rem}
+.project-links{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.8rem;font-weight:600}
+
+/* 10. Contact: one location with inline SVG icons */
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 1.4rem;margin-top:1.4rem}
+.contact-card{border-left:2px solid var(--accent-2);padding-left:.8rem}
+.contact-label{
+  display:block;font:600 .64rem/1.2 var(--sans);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:.3rem;text-align:left;
+}
+.contact-link{display:inline-flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:600;overflow-wrap:anywhere}
+.contact-icon{width:1.05em;height:1.05em;flex:0 0 auto;fill:currentColor}
+
+/* 11. Responsive: sidebar becomes a header, still one page scroll */
+@media (max-width:1180px){
+  .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}
+}
+@media (max-width:900px){
+  .layout{display:block;padding:0 clamp(1.25rem,5vw,2.5rem)}
+  .sidebar{position:static;height:auto;padding:1.75rem 0 1.25rem;border-right:0;border-bottom:1px solid var(--line)}
+  .brand{font-size:clamp(2rem,8vw,2.8rem)}
+  .intro{max-width:60ch}
+  .theme-toggle{margin-top:1rem}
+  .nav{margin-top:1rem}
+  .nav ul{display:flex;flex-wrap:wrap;gap:.15rem 1.2rem}
+  main{padding:1.75rem 0 3rem}
+  .course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .date{margin-left:0}
+}
+@media (max-width:760px){
+  .project-grid{grid-template-columns:1fr;max-width:38rem}
+  .course-grid,.contact-grid,.tool-grid{grid-template-columns:1fr}
+  .nav ul{gap:.15rem 1rem}
+}
+@media (max-width:560px){
+  .nav a{font-size:.8rem}
+  .theme-toggle button{padding:.55rem .6rem}
+  .project{padding:1rem}
+}
+@media (max-height:720px) and (min-width:901px){
+  .sidebar{padding-top:1.25rem;padding-bottom:1.25rem}
+  .brand{font-size:2rem}
+  .brand::after{margin-top:.6rem}
+  .headline{margin-top:.6rem;font-size:.86rem}
+  .intro{display:none}
+  .theme-toggle,.nav{margin-top:.8rem}
+  .nav a{padding:.3rem 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 12. Print: light palette only, no controls, no split cards */
+@media print{
+  @page{size:A4;margin:16mm}
+  :root,[data-theme="dark"]{
+    --bg:#E9DFCE;--text:#121A1B;--muted:#121A1B;--line:rgba(18,26,27,.5);
+    --surface:transparent;
+    --accent:#121A1B;--accent-2:#121A1B;--accent-fill:transparent;--on-accent:#121A1B;
+  }
+  html{scroll-behavior:auto}
+  body{background:var(--bg);color:var(--text);font-size:10pt}
+  .skip-link,.nav,.theme-toggle,.print-button{display:none!important}
+  .layout{display:block;max-width:none;padding:0}
+  .sidebar{position:static;height:auto;padding:0 0 .8rem;border:0;border-bottom:1px solid var(--line)}
+  .brand{font-size:22pt}
+  .brand::after,.section h2::after{display:none}
+  main{padding:0}
+  .section{padding-top:.8rem;margin-top:1rem}
+  .project-grid{display:block;max-width:none;margin-top:.6rem}
+  .project{background:transparent;border:1px solid var(--line);margin-bottom:.7rem;padding:.75rem}
+  .tool-grid,.course-grid,.contact-grid{display:block}
+  .education-block+.education-block{margin-top:1rem;padding-top:.7rem}
+  .entry,.project,.education-block,.tool-group,.course-group,.edu-row,ul{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  a{color:var(--text);text-decoration:none}
+  a[href^="http://"]::after,a[href^="https://"]::after{content:" (" attr(href) ")";font-size:8pt}
+  .contact-icon{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#about">Skip to main content</a>
+<div class="layout">
+  <aside class="sidebar">
+    <p class="brand">Erika Pinel Ortega</p>
+    <p class="headline">Data &amp; AI Analyst (in Training) | Environmental Laboratory Technician</p>
+    <p class="intro justified">Trained in environmental health and laboratory science, with experience in water quality and clinical testing. Now developing skills in data analytics and artificial intelligence.</p>
+
+    <div class="theme-toggle" role="group" aria-label="Colour mode">
+      <button type="button" data-theme-choice="light" aria-pressed="false">Light Mode</button>
+      <button type="button" data-theme-choice="dark" aria-pressed="false">Dark Mode</button>
+    </div>
+    <button type="button" id="print-cv" class="print-button">Download CV (PDF)</button>
+
+    <nav class="nav" aria-label="Sections">
+      <ul>
+        <li><a href="#about" aria-label="01 — About me"><span class="nav-num">01</span><span class="nav-sep" aria-hidden="true"> — </span><span class="nav-label">About me</span></a></li>
+        <li><a href="#experience" aria-label="02 — Experience"><span class="nav-num">02</span><span class="nav-sep" aria-hidden="true"> — </span><span class="nav-label">Experience</span></a></li>
+        <li><a href="#education" aria-label="03 — Education"><span class="nav-num">03</span><span class="nav-sep" aria-hidden="true"> — </span><span class="nav-label">Education</span></a></li>
+        <li><a href="#technologies" aria-label="04 — Technologies &amp; Tools"><span class="nav-num">04</span><span class="nav-sep" aria-hidden="true"> — </span><span class="nav-label">Technologies &amp; Tools</span></a></li>
+        <li><a href="#projects" aria-label="05 — Projects"><span class="nav-num">05</span><span class="nav-sep" aria-hidden="true"> — </span><span class="nav-label">Projects</span></a></li>
+        <li><a href="#contact" aria-label="06 — Contact"><span class="nav-num">06</span><span class="nav-sep" aria-hidden="true"> — </span><span class="nav-label">Contact</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="section" id="about" tabindex="-1" aria-labelledby="about-title">
+      <p class="eyebrow"><span class="index">01</span> Profile</p>
+      <h2 id="about-title">About me</h2>
+      <div class="lead justified">
+        <p>My professional background lies in environmental laboratory science, where analysing water samples shaped my approach to scientific inquiry, evidence and critical thinking. It taught me to look beyond individual results, question patterns and understand the importance of accuracy and methodological rigour.</p>
+        <p>Building on that foundation, I am expanding my perspective through data analytics, programming and artificial intelligence. I am fascinated by the potential of technology to reveal connections, make complex information meaningful and provide new ways of understanding the world.</p>
+        <p>My interests lie particularly at the intersection of science, data and technology, where interdisciplinary thinking can contribute to a deeper understanding of environmental and societal challenges.</p>
+      </div>
+      <div class="group interest-tags">
+        <ul class="tags">
+          <li class="tag">Data Analytics &amp; Research</li>
+          <li class="tag">Artificial Intelligence</li>
+          <li class="tag">Environmental &amp; Sustainability Technology</li>
+          <li class="tag">Culture</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <p class="eyebrow"><span class="index">02</span> Background</p>
+      <h2 id="experience-title">Experience</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="company">Adiquímica</span>
+          <span class="role">Environmental Laboratory Technician</span>
+          <span class="date">2021–2024</span>
+        </div>
+        <ul class="bullets">
+          <li>Microbiological and physicochemical analysis of water samples, including basic quality parameters and biocides.</li>
+          <li>Pilot plants, water treatment processes, resin testing and membrane autopsies.</li>
+          <li>Research and development support within the R&amp;D&amp;I department.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="company">Unilabs</span>
+          <span class="role">Clinical Laboratory Technician Intern</span>
+          <span class="date">March–June 2018</span>
+        </div>
+        <ul class="bullets">
+          <li>DNA and RNA extraction, PCR and genotyping in molecular biology.</li>
+          <li>Microbiological analysis and sample processing.</li>
+          <li>Cytogenetic preparation, karyotyping, haematology and coagulation tests.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="company">Other Professional Experience</span>
+          <span class="date">2019–2025</span>
+        </div>
+        <p class="brief">Customer service, retail operations and coordination.</p>
+      </div>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-title">
+      <p class="eyebrow"><span class="index">03</span> Qualifications</p>
+      <h2 id="education-title">Education</h2>
+
+      <div class="education-block">
+        <h3 class="block-title">Formal Education</h3>
+        <div class="edu-row"><strong>Clinical and Biomedical Laboratory Technician</strong><span class="meta">IES Villaverde · 2018</span></div>
+        <div class="edu-row"><strong>Environmental Health Technician</strong><span class="meta">IES Siglo XXI · 2021</span></div>
+      </div>
+
+      <div class="education-block">
+        <h3 class="block-title">Current Training</h3>
+        <span class="badge">IN PROGRESS</span>
+        <p class="training-name">Data Analytics &amp; AI Bootcamp</p>
+        <p class="training-institution">Upgrade Hub</p>
+        <ul class="tags training-areas">
+          <li class="tag">Data Analytics &amp; Data Processing</li>
+          <li class="tag">Business Intelligence &amp; Visualisation</li>
+          <li class="tag">Programming &amp; Databases</li>
+          <li class="tag">Machine Learning &amp; Artificial Intelligence</li>
+          <li class="tag">Generative AI &amp; RAG</li>
+          <li class="tag">Application Development &amp; Automation</li>
+        </ul>
+      </div>
+
+      <div class="education-block">
+        <h3 class="block-title">Additional Training</h3>
+        <div class="course-grid">
+          <div class="course-group">
+            <p class="course-institution">Logoss Formación</p>
+            <ul class="course-list">
+              <li><span>Emergency Haematology Testing.</span></li>
+              <li><span>Biosafety and Occupational Risk Prevention.</span></li>
+            </ul>
+          </div>
+          <div class="course-group">
+            <p class="course-institution">Universidad Rey Juan Carlos</p>
+            <ul class="course-list">
+              <li><span>Genetics for Specialist Technicians.</span></li>
+              <li><span>Microbiology and Pathology.</span></li>
+            </ul>
+          </div>
+          <div class="course-group">
+            <p class="course-institution">Global School Edinburgh</p>
+            <ul class="course-list">
+              <li><span>Intermediate English.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="education-block">
+        <h3 class="block-title">Languages</h3>
+        <ul class="tags">
+          <li class="tag">Spanish — Native</li>
+          <li class="tag">English — C1</li>
+          <li class="tag">Catalan — B1</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="technologies" aria-labelledby="technologies-title">
+      <p class="eyebrow"><span class="index">04</span> Toolkit</p>
+      <h2 id="technologies-title">Technologies &amp; Tools</h2>
+      <div class="tool-grid">
+        <div class="tool-group">
+          <h3>Programming &amp; Development</h3>
+          <ul class="tags">
+            <li class="tag">Python</li><li class="tag">HTML</li><li class="tag">CSS</li>
+            <li class="tag">JavaScript</li><li class="tag">Git</li><li class="tag">GitHub</li>
+            <li class="tag">Visual Studio Code</li>
+          </ul>
+        </div>
+
+        <div class="tool-group">
+          <h3>Data Analytics &amp; Databases</h3>
+          <ul class="tags">
+            <li class="tag">SQL</li><li class="tag">SQLite</li><li class="tag">PostgreSQL</li>
+            <li class="tag">Pandas</li><li class="tag">NumPy</li><li class="tag">Jupyter Notebook</li>
+            <li class="tag">EDA</li><li class="tag">Azure SQL</li><li class="tag">Power Query</li>
+            <li class="tag">Microsoft Fabric</li><li class="tag">Statistical Analysis</li>
+          </ul>
+        </div>
+
+        <div class="tool-group">
+          <h3>Data Visualisation &amp; Business Intelligence</h3>
+          <ul class="tags">
+            <li class="tag">Power BI</li><li class="tag">DAX</li><li class="tag">Streamlit</li>
+            <li class="tag">Matplotlib</li><li class="tag">Seaborn</li><li class="tag">Plotly</li>
+            <li class="tag">Interactive Dashboards</li>
+          </ul>
+        </div>
+
+        <div class="tool-group">
+          <h3>Artificial Intelligence &amp; Machine Learning</h3>
+          <ul class="tags">
+            <li class="tag">Ollama</li><li class="tag">RAG</li>
+            <li class="tag">Machine Learning</li><li class="tag">Classification and Regression</li>
+            <li class="tag">Time Series Analysis</li><li class="tag">Neural Networks</li>
+            <li class="tag">Scikit-learn</li><li class="tag">LLMs</li>
+            <li class="tag">Computer Vision</li><li class="tag">Prompt Engineering</li>
+          </ul>
+        </div>
+
+        <div class="tool-group">
+          <h3>Automation &amp; Design</h3>
+          <ul class="tags">
+            <li class="tag">Figma</li><li class="tag">Notion</li>
+            <li class="tag">GitHub Copilot</li><li class="tag">n8n</li>
+            <li class="tag">Workflow Automation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <p class="eyebrow"><span class="index">05</span> Selected work</p>
+      <h2 id="projects-title">Projects</h2>
+      <p class="note">The three selected projects were independently developed.</p>
+
+      <div class="project-grid">
+        <article class="project">
+          <h3>Microbial Water Monitor</h3>
+          <p class="project-desc justified">Analysis of the microbiological quality of water in Spain using E. coli and Enterococci indicators, with visualisations and an interactive application.</p>
+          <ul class="tags"><li class="tag">Python</li><li class="tag">Pandas</li><li class="tag">EDA</li><li class="tag">Streamlit</li><li class="tag">Plotly</li></ul>
+          <p class="project-links"><a href="https://github.com/eripinor/microbial-water-monitor">GitHub</a><a href="https://microbial-water-monitor.streamlit.app/">Live application</a></p>
+        </article>
+
+        <article class="project">
+          <h3>Un mundo neo-feliz</h3>
+          <p class="project-desc justified">A visual investigation of human development, technological progress and sustainability using eight World Bank indicators.</p>
+          <ul class="tags"><li class="tag">Power BI</li><li class="tag">PostgreSQL</li><li class="tag">SQL</li><li class="tag">DAX</li></ul>
+          <p class="project-links"><a href="https://github.com/eripinor/proyecto_mundo_neofeliz">GitHub</a></p>
+        </article>
+
+        <article class="project">
+          <h3>Análisis del sistema eléctrico español</h3>
+          <p class="project-desc justified">Analysis of the Spanish electricity system, examining demand, generation, weather and the growth of solar photovoltaic energy.</p>
+          <ul class="tags"><li class="tag">Python</li><li class="tag">Pandas</li><li class="tag">SQL</li><li class="tag">SQLite</li><li class="tag">Jupyter Notebook</li><li class="tag">Matplotlib</li></ul>
+          <p class="project-links"><a href="https://github.com/eripinor/proyecto_prueba_tecnica">GitHub</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow"><span class="index">06</span> Get in touch</p>
+      <h2 id="contact-title">Contact</h2>
+      <ul class="contact-grid">
+        <li class="contact-card">
+          <span class="contact-label">Email</span>
+          <a class="contact-link" href="mailto:eripinor@gmail.com">
+            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2.2.5L12 12.6 19.8 6H4.2Zm15.8 2.3-7.4 6.6a1 1 0 0 1-1.3 0L4.2 8.3V18h15.8V8.3Z"/></svg>
+            <span>eripinor@gmail.com</span>
+          </a>
+        </li>
+        <li class="contact-card">
+          <span class="contact-label">GitHub</span>
+          <a class="contact-link" href="https://github.com/eripinor">
+            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .3a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .3Z"/></svg>
+            <span>github.com/eripinor</span>
+          </a>
+        </li>
+        <li class="contact-card">
+          <span class="contact-label">LinkedIn</span>
+          <a class="contact-link" href="https://www.linkedin.com/in/erika-pinel/">
+            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.4 20.4h-3.5v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.6H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.3-1.9 3.6 0 4.2 2.4 4.2 5.5v6.2ZM5.3 7.4a2 2 0 1 1 0-4.1 2 2 0 0 1 0 4.1Zm1.8 13H3.6V9h3.5v11.4ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6C0 23.2.8 24 1.8 24h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg>
+            <span>linkedin.com/in/erika-pinel</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+</div>
+<script>
+/* Active navigation and theme controls. Both work without external dependencies. */
+(function () {
+  var root = document.documentElement;
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-theme-choice]'));
+  var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var saved = null;
+  try { saved = localStorage.getItem('cv-theme'); } catch (e) {}
+
+  function paintTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    buttons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.getAttribute('data-theme-choice') === theme));
+    });
+  }
+  paintTheme(root.getAttribute('data-theme') || 'light');
+
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var theme = button.getAttribute('data-theme-choice');
+      paintTheme(theme);
+      try { localStorage.setItem('cv-theme', theme); saved = theme; } catch (e) { saved = null; }
+    });
+  });
+  var printButton = document.getElementById('print-cv');
+  if (printButton) {
+    printButton.addEventListener('click', function () {
+      window.print();
+    });
+  }
+  if (media) {
+    var onSystemChange = function (event) {
+      if (saved !== 'light' && saved !== 'dark') paintTheme(event.matches ? 'dark' : 'light');
+    };
+    if (media.addEventListener) media.addEventListener('change', onSystemChange);
+    else if (media.addListener) media.addListener(onSystemChange);
+  }
+
+  var frame = 0;
+  function updateActive() {
+    frame = 0;
+    var marker = window.scrollY + window.innerHeight * 0.3;
+    var current = sections[0];
+    for (var i = 0; i < sections.length; i++) {
+      var top = sections[i].getBoundingClientRect().top + window.scrollY;
+      if (top <= marker) current = sections[i];
+    }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      current = sections[sections.length - 1];
+    }
+    links.forEach(function (link) {
+      var active = link.getAttribute('href') === '#' + current.id;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function schedule() { if (!frame) frame = window.requestAnimationFrame(updateActive); }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('hashchange', schedule);
+  updateActive();
+})();
+</script>
+</body>
+</html>
